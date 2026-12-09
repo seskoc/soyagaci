@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saraç & Dede Sülalesi | Aile Tarihi ve Soyağacı Portalı</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1e3a8a;
+    --primary-mid: #2563eb;
+    --primary-soft: #eff6ff;
+    --gold: #b45309;
+    --gold-soft: #fffbeb;
+    --gold-border: #f59e0b;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* Navbar */
+  nav.navbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 0 20px;
+    min-height: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand span { font-size: 11.5px; color: #cbd5e1; display: block; }
+
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 0; }
+  .nav-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+
+  /* Sections */
+  .tab-section { display: none; flex: 1; }
+  .tab-section.active { display: block; }
+  #tab-tree.active { display: flex; flex-direction: column; height: calc(100vh - 64px); }
+
+  /* HERO & QUICK PERSON FINDER */
+  .hero {
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 65%, #f1f5f9 100%);
+    color: #fff;
+    padding: 40px 20px 56px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 12px;
+  }
+  .hero h2 { font-size: 28px; font-weight: 800; max-width: 780px; margin: 0 auto 10px; line-height: 1.25; }
+  .hero p { font-size: 14.5px; color: #cbd5e1; max-width: 660px; margin: 0 auto 24px; line-height: 1.55; }
+
+  /* KENDİNİ BUL ARAMA KUTUSU */
+  .finder-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    text-align: left;
+    color: var(--text);
+    position: relative;
+  }
+  .finder-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .finder-input-wrap { display: flex; gap: 8px; align-items: center; }
+  .finder-input {
+    flex: 1; padding: 13px 16px; font-size: 15px; border: 2px solid #cbd5e1;
+    border-radius: 10px; outline: none; transition: border-color 0.2s;
+  }
+  .finder-input:focus { border-color: var(--primary-mid); }
+  .finder-clear {
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569;
+    padding: 12px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px;
+  }
+  .finder-clear:hover { background: #e2e8f0; }
+
+  .finder-results {
+    margin-top: 10px; max-height: 240px; overflow-y: auto;
+    border-top: 1px solid #e2e8f0; padding-top: 8px; display: none;
+  }
+  .finder-results.open { display: block; }
+  .finder-item {
+    padding: 10px 12px; border-radius: 8px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.15s; border-bottom: 1px solid #f8fafc;
+  }
+  .finder-item:hover { background: var(--primary-soft); }
+  .finder-item-main strong { font-size: 14px; color: #0f172a; display: block; }
+  .finder-item-main span { font-size: 12px; color: var(--muted); }
+
+  /* ÖZET KİMLİK KARTI */
+  .person-summary-card {
+    max-width: 820px; margin: 22px auto 0; background: #ffffff;
+    border: 2px solid var(--primary-mid); border-radius: 16px; padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.14); text-align: left; color: var(--text);
+    display: none; animation: fadeIn 0.25s ease;
+  }
+  .person-summary-card.open { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .psc-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 14px;
+  }
+  .psc-title h3 { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+  .psc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-primary-sm {
+    background: var(--primary-mid); color: #fff; border: none; padding: 9px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary-sm:hover { background: var(--primary); }
+  .btn-outline-sm {
+    background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 9px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-outline-sm:hover { background: #e2e8f0; }
+
+  .lineage-breadcrumb {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 10px 14px; font-size: 12.5px; color: #334155; margin-bottom: 16px; line-height: 1.6;
+  }
+  .lineage-breadcrumb strong { color: var(--primary); }
+  .crumb-link { color: var(--primary-mid); font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+  .psc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .psc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .psc-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .psc-box-val { font-size: 13.5px; font-weight: 600; color: #0f172a; line-height: 1.4; }
+  .psc-notes {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+    padding: 12px 14px; font-size: 13.5px; color: #78350f; line-height: 1.55;
+  }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 20px 48px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin-top: -24px; margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+  }
+  .stat-num { font-size: 24px; font-weight: 800; color: var(--primary); }
+  .stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .section-title { font-size: 19px; font-weight: 700; margin-bottom: 16px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+  .branches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .branch-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; transition: all 0.2s; cursor: pointer; position: relative;
+  }
+  .branch-card:hover { transform: translateY(-3px); border-color: var(--primary-mid); box-shadow: 0 8px 18px rgba(15,23,42,0.08); }
+  .branch-tag { font-size: 11px; font-weight: 700; color: var(--primary-mid); background: var(--primary-soft); padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
+  .branch-card h3 { font-size: 15.5px; margin-bottom: 4px; color: #0f172a; }
+  .branch-card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+  /* =========================================================
+     YENİ NESİL SOYAĞACI GÖRÜNÜMÜ (ŞIK, RENK KODLU, OKUNAKLI)
+     ========================================================= */
+  .tree-header-bar {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    z-index: 20;
+  }
+  .tree-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tree-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Hızlı Dal Seçici Hap Butonlar (Pills) */
+  .branch-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .b-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .b-pill:hover { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .b-pill.active { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25); }
+  .b-pill-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  input[type="text"], select {
+    padding: 7px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff; outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--primary-mid); }
+  .btn {
+    padding: 7px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--text); transition: 0.15s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.active-rose { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+  .btn.active-blue { background: var(--primary-soft); border-color: var(--primary-mid); color: var(--primary); }
+
+  #workspace {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    cursor: grab;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+    background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
+  }
+  #workspace:active { cursor: grabbing; }
+  #canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  svg#connections { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
+
+  /* Kuşak Şerit Rehberi (Sol Üst Yüzen Gösterge) */
+  .gen-guide-bar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    z-index: 15;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    font-size: 11.5px;
+  }
+  .gen-guide-title { font-weight: 800; color: #0f172a; margin-right: 2px; }
+  .gen-dot-item { display: flex; align-items: center; gap: 5px; font-weight: 600; color: #334155; }
+  .gen-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* ŞIK SOYAĞACI DÜĞÜM KARTLARI */
+  .node {
+    position: absolute;
+    width: 256px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-top: 5px solid #64748b;
+    border-radius: 12px;
+    padding: 11px 13px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+  }
+  .node:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+    z-index: 10;
+  }
+  .node.selected {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22), 0 10px 24px rgba(15, 23, 42, 0.16);
+    z-index: 14;
+  }
+  .node.highlight {
+    border-color: #ea580c;
+    background: #fff7ed;
+    box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.28);
+    z-index: 16;
+  }
+
+  /* Kuşak Üst Şerit Renkleri */
+  .node.gen-border-0 { border-top-color: #d97706; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 38%); }
+  .node.gen-border-1 { border-top-color: #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 38%); }
+  .node.gen-border-2 { border-top-color: #4f46e5; }
+  .node.gen-border-3 { border-top-color: #7c3aed; }
+  .node.gen-border-4 { border-top-color: #db2777; }
+  .node.gen-border-5 { border-top-color: #ea580c; }
+
+  .node.root-node {
+    border: 2px solid #d97706;
+    border-top: 6px solid #b45309;
+    background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%);
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.18);
+  }
+  .node.me-node {
+    border: 2px solid #059669;
+    border-top: 6px solid #047857;
+    background: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%);
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.18);
+  }
+  .node.cross-node { border-color: #f43f5e; }
+
+  .node-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #e2e8f0; color: #334155; }
+  .badge.gen0 { background: #fef08a; color: #854d0e; }
+  .badge.gen1 { background: #dbeafe; color: #1e40af; }
+  .badge.gen2 { background: #e0e7ff; color: #3730a3; }
+  .badge.gen3 { background: #f3e8ff; color: #6b21a8; }
+  .badge.gen4 { background: #fce7f3; color: #9d174d; }
+  .badge.gen5 { background: #ffedd5; color: #9a3412; }
+  .badge.me { background: #047857; color: #fff; }
+  .cross-tag { font-size: 9.5px; font-weight: 700; color: #be123c; background: #ffe4e6; padding: 2px 6px; border-radius: 5px; }
+
+  .node-identity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .avatar-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    background: #334155;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+  }
+  .av-gen0 { background: linear-gradient(135deg, #d97706, #92400e); }
+  .av-gen1 { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+  .av-gen2 { background: linear-gradient(135deg, #4f46e5, #312e81); }
+  .av-gen3 { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+  .av-gen4 { background: linear-gradient(135deg, #db2777, #831843); }
+  .av-gen5 { background: linear-gradient(135deg, #ea580c, #7c2d12); }
+  .av-me   { background: linear-gradient(135deg, #059669, #064e3b); }
+
+  .node-text-block { min-width: 0; flex: 1; }
+  .node-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .node-spouse {
+    font-size: 11.5px;
+    color: #475569;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .node-footer {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #64748b;
+  }
+  .place-chip {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 155px;
+    font-weight: 600;
+  }
+  .toggle-kids-btn {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .toggle-kids-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .toggle-kids-btn.collapsed { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .toggle-kids-btn.collapsed:hover { background: #d97706; color: #fff; border-color: #d97706; }
+
+  .legend-bottom {
+    position: absolute; bottom: 14px; left: 14px;
+    background: rgba(255,255,255,0.96); border: 1px solid #cbd5e1;
+    padding: 8px 14px; border-radius: 10px; font-size: 11.5px; color: #475569;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; z-index: 15;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+  .leg-box { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* DIRECTORY TAB */
+  .dir-toolbar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+  .dir-table-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #f1f5f9; text-align: left; padding: 12px 14px; font-size: 12px; text-transform: uppercase; color: #475569; border-bottom: 1px solid var(--border); }
+  td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:hover td { background: #f8fafc; }
+
+  /* HISTORY TAB */
+  .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .history-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .history-card.gold-card { background: var(--gold-soft); border-color: var(--gold-border); }
+  .history-card h3 { font-size: 16.5px; color: #0f172a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .history-card p, .history-card li { font-size: 14px; color: #334155; line-height: 1.6; }
+  .history-card ul { padding-left: 18px; margin-top: 6px; }
+
+  /* Side Drawer */
+  #drawer {
+    position: fixed; top: 64px; right: -410px; width: 390px; max-width: 92vw;
+    height: calc(100vh - 64px); background: var(--surface);
+    border-left: 1px solid var(--border); box-shadow: -6px 0 20px rgba(0,0,0,0.12);
+    padding: 22px; overflow-y: auto; transition: right 0.25s ease; z-index: 40;
+  }
+  #drawer.open { right: 0; }
+  .drawer-close { float: right; font-size: 18px; border: none; background: none; cursor: pointer; color: var(--muted); }
+  #drawer h2 { font-size: 18px; margin-bottom: 6px; color: #0f172a; padding-right: 24px; }
+  .detail-row { margin-top: 13px; padding-top: 11px; border-top: 1px solid #f1f5f9; }
+  .detail-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .detail-val { font-size: 13.5px; color: var(--text); line-height: 1.45; }
+  .child-chip {
+    display: inline-block; margin: 4px 5px 0 0; padding: 5px 9px;
+    background: #f1f5f9; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid #e2e8f0;
+  }
+  .child-chip:hover { background: var(--primary-soft); border-color: var(--primary-mid); }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-icon">🌳</div>
+    <div>
+      <h1>Saraç & Dede Sülalesi Portalı</h1>
+      <span>Kadı Ali Efendi'den Günümüze Aile Tarihi ve Soy Kütüğü</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">🏠 Kendini Bul & Genel Bakış</button>
+    <button class="nav-tab" data-tab="tree" onclick="switchTab('tree')">🌿 İnteraktif Soyağacı</button>
+    <button class="nav-tab" data-tab="directory" onclick="switchTab('directory')">📋 Sülale Rehberi</button>
+    <button class="nav-tab" data-tab="history" onclick="switchTab('history')">📜 Tarihçe & Notlar</button>
+  </div>
+</nav>
+
+<!-- 1. KENDİNİ BUL & GENEL BAKIŞ SEKMESİ -->
+<section id="tab-overview" class="tab-section active">
+  <div class="hero">
+    <div class="hero-badge">Ahıska Sürgünü Türk Soyu • Tepebaşı (Ziyos) & Meydancık (Diyoban)</div>
+    <h2>Soyağacında Kendini Bul & Aile Portalı</h2>
+    <p>Adınızı, eşinizin adını veya şehrinizi yazarak sülale içindeki yerinizi, ata silsilenizi ve aile özetinizi anında görüntüleyin.</p>
+
+    <div class="finder-box">
+      <div class="finder-label">
+        <span>🔍 Soyağacında Kişi Ara (Ad, Soyad veya Eş Adı Yazın)</span>
+        <span style="font-size:11px;color:#64748b;">Tüm kayıtlar içinde anlık arama</span>
+      </div>
+      <div class="finder-input-wrap">
+        <input type="text" id="heroFinderInput" class="finder-input" placeholder="Örn: Muhammet, Sadık Durmuş, Hünkar, Ömer Faruk, Bahattin..." autocomplete="off" />
+        <button class="finder-clear" onclick="clearHeroFinder()">Temizle</button>
+      </div>
+      <div id="heroFinderResults" class="finder-results"></div>
+    </div>
+
+    <div id="personSummaryCard" class="person-summary-card"></div>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">6 Kuşak</div>
+        <div class="stat-label">Kadı Ali Efendi'den 5. Kuşak Torunlara</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8 Ana Kol</div>
+        <div class="stat-label">Dursun Saraç & Rukiye Dede Evlatları</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total-nodes">85+</div>
+        <div class="stat-label">Kayıtlı Aile Bireyi ve Evlilik Bağı</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1828–1829</div>
+        <div class="stat-label">Ahıska'dan Şavşat'a Göç Tarihi</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">📂 Dursun Saraç & Rukiye Dede'nin 8 Evlat Kolu (Kol Bazlı Aç)</h2>
+    <div class="branches-grid">
+      <div class="branch-card" onclick="openBranchInTree('B1')">
+        <span class="branch-tag">1. Evlat Kolu</span>
+        <h3>Emine (Fikriye) Saraç & Ali Meydan</h3>
+        <p>Meydancık'ta medfun. Zeynep, Fatma, Osman, Müfide, Ömer, Yusuf, Mehmet, Rasim ve Sultan Meydan kolları (İzmit, İstanbul, Ankara).</p>
+      </div>
+      <div class="branch-card" onclick="openBranchInTree('B2')">
+        <span class="branch-tag">2. Evlat Kolu</span>
+        <h3>Mehmet Saraç & Nazime Saraç</h3>
+        <p>Meydancık'ta medfun (Saraciye ustası). Hatice, Mithat, Nihat, Mustafa, Sevgi ve Sevim Saraç kolları (Karasu, İzmit, İstanbul, Şavşat, Rize).</p>
+      </div>
+      <div class="branch-card" onclick="openBranchInTree('B3')">
+        <span class="branch-tag">3. Evlat Kolu</span>
+        <h3>Öğretmen Ahmet Saraç & Zeynep Selimoğlu</h3>
+        <p>İstanbul Karacaahmet'te medfun. Bahattin Saraç, merhum Saracettin (Kurtuluş) Saraç ve Av. Ayla Saraç (Kaya) kolları.</p>
+      </div>
+      <div class="branch-card" onclick="openBranchInTree('B4')">
+        <span class="branch-tag">4. Evlat Kolu</span>
+        <h3>(Polis) Mustafa Saraç & Nigar Akgümüş</h3>
+        <p>Konya'da medfun. Abdülbaki, Müfide (Yazgan), Perihan (Canatan) ve Abdülkadir Yaşar Saraç kolları (Konya, Ankara).</p>
+      </div>
+      <div class="branch-card" onclick="openBranchInTree('B5')">
+        <span class="branch-tag">5. Evlat Kolu</span>
+        <h3>Sakine Saraç & İsmail Alkan</h3>
+        <p>Meydancık'ta medfun. Vesbiye (Sevim), Asiye (Işık), Ali Alkan ve Süleyman Alkan kolları (İzmit, Bursa, Ankara, İstanbul).</p>
+      </div>
+      <div class="branch-card" onclick="openBranchInTree('B6')">
+        <span class="branch-tag">6. ve 7. Evlatlar</span>
+        <h3>Zekeriya Saraç & Nigar Saraç</h3>
+        <p>Zekeriya Saraç (eşi Fatma ile Konya'da emekli, evladı yok) ve çocuk yaşta Meydancık'ta vefat eden Nigar Saraç.</p>
+      </div>
+      <div class="branch-card" style="border-color:#059669;background:#f0fdf4;" onclick="openBranchInTree('B8')">
+        <span class="branch-tag" style="background:#059669;color:#fff;">8. Evlat Kolu (Bizim Kol)</span>
+        <h3>Süleyman Saraç & Mektebar Bilgin</h3>
+        <p>İzmit'te medfun. Fatma, Pehernaz, Dursun, Adem, Sakine, (Ben) Muhammet Saraç ve Hafız Osman Saraç kolları.</p>
+      </div>
+      <div class="branch-card" style="border-color:#d97706;background:#fffbeb;" onclick="openBranchInTree('ROOT')">
+        <span class="branch-tag" style="background:#d97706;color:#fff;">0. Kuşak & Yan Kol</span>
+        <h3>Kadı Ali Efendi & Tokat-Niksar Kolu</h3>
+        <p>Esad Efendi üzerinden M. Emin Saraç Hoca, eski Tokat MV Osman Saraç, eski YÖK Başkanı M. Ali Yekta Saraç ve M. Fatih Saraç hattı.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. İNTERAKTİF SOY AĞACI SEKMESİ -->
+<section id="tab-tree" class="tab-section">
+  <div class="tree-header-bar">
+    <div class="tree-top-row">
+      <div class="tree-controls">
+        <input type="text" id="searchInput" placeholder="🔍 Ağaçta isim, eş veya şehir ara..." style="width:240px;" />
+        <button id="toggleCrossBtn" class="btn active-rose">♥ Akraba Bağı: Açık</button>
+        <button id="expandAllBtn" class="btn active-blue" onclick="expandAllBranches()">📂 Tüm Dalları Aç</button>
+        <button id="collapseToCoreBtn" class="btn" onclick="collapseToCore()">🗂️ Ana İskelete Topla</button>
+      </div>
+      <div class="tree-controls">
+        <button id="zoomInBtn" class="btn" title="Yakınlaştır">+ Yakınlaş</button>
+        <button id="zoomOutBtn" class="btn" title="Uzaklaştır">− Uzaklaş</button>
+        <button id="fitBtn" class="btn" title="Ekrana Sığdır">⛶ Ekrana Sığdır</button>
+      </div>
+    </div>
+
+    <!-- HIZLI DAL SEÇİCİ HAP BUTONLAR -->
+    <div class="branch-pills" id="branchPills">
+      <button class="b-pill active" data-branch="CORE" onclick="selectBranchPill('CORE')">
+        <span class="b-pill-dot" style="background:#1e3a8a;"></span> Ana İskelet (Özet Görünüm)
+      </button>
+      <button class="b-pill" data-branch="B8" onclick="selectBranchPill('B8')">
+        <span class="b-pill-dot" style="background:#059669;"></span> 8. Kol: Süleyman Saraç (Bizim Kol)
+      </button>
+      <button class="b-pill" data-branch="B1" onclick="selectBranchPill('B1')">
+        <span class="b-pill-dot" style="background:#2563eb;"></span> 1. Kol: Emine (Meydan)
+      </button>
+      <button class="b-pill" data-branch="B2" onclick="selectBranchPill('B2')">
+        <span class="b-pill-dot" style="background:#7c3aed;"></span> 2. Kol: Mehmet Saraç
+      </button>
+      <button class="b-pill" data-branch="B3" onclick="selectBranchPill('B3')">
+        <span class="b-pill-dot" style="background:#4f46e5;"></span> 3. Kol: Öğr. Ahmet Saraç
+      </button>
+      <button class="b-pill" data-branch="B4" onclick="selectBranchPill('B4')">
+        <span class="b-pill-dot" style="background:#db2777;"></span> 4. Kol: Mustafa Saraç
+      </button>
+      <button class="b-pill" data-branch="B5" onclick="selectBranchPill('B5')">
+        <span class="b-pill-dot" style="background:#ea580c;"></span> 5. Kol: Sakine (Alkan)
+      </button>
+      <button class="b-pill" data-branch="ROOT" onclick="selectBranchPill('ROOT')">
+        <span class="b-pill-dot" style="background:#d97706;"></span> 0. Ata Kökü & Niksar Kolu
+      </button>
+      <button class="b-pill" data-branch="ALL" onclick="selectBranchPill('ALL')">
+        <span class="b-pill-dot" style="background:#0f172a;"></span> Tüm Sülale (6 Kuşak)
+      </button>
+    </div>
+  </div>
+
+  <div id="workspace">
+    <!-- Kuşak Renk Rehberi -->
+    <div class="gen-guide-bar">
+      <span class="gen-guide-title">Kuşak Renkleri:</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#d97706;"></span> 0. Kök Ata</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#2563eb;"></span> 1. Dede/Nine</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#4f46e5;"></span> 2. Evlatlar</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#7c3aed;"></span> 3. Torunlar</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#db2777;"></span> 4. Kuşak</span>
+      <span class="gen-dot-item"><span class="gen-dot" style="background:#ea580c;"></span> 5. Kuşak</span>
+    </div>
+
+    <div id="canvas">
+      <svg id="connections"></svg>
+      <div id="nodes-container"></div>
+    </div>
+
+    <div class="legend-bottom">
+      <div class="leg-item"><span class="leg-box" style="background:#fef3c7;border:1.5px solid #d97706;"></span> Kök Çift</div>
+      <div class="leg-item"><span class="leg-box" style="background:#d1fae5;border:1.5px solid #047857;"></span> Ben (Muhammet Saraç)</div>
+      <div class="leg-item"><span style="display:inline-block;width:18px;border-top:2px dashed #be123c;"></span> Akraba Evliliği Bağı</div>
+      <div class="leg-item">💡 Kutuların sağ altındaki <strong>+ Çocuk</strong> butonuna basarak dalları açıp kapatabilirsiniz</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SÜLALE REHBERİ SEKMESİ -->
+<section id="tab-directory" class="tab-section">
+  <div class="container" style="padding-top:28px;">
+    <h2 class="section-title">📋 Sülale Rehberi ve Yerleşim Tablosu</h2>
+    <div class="dir-toolbar">
+      <input type="text" id="dirSearch" placeholder="Ad, soyad, eş veya şehir filtrele..." style="flex:1;min-width:220px;" />
+      <select id="dirGenFilter">
+        <option value="ALL">Tüm Kuşaklar</option>
+        <option value="0">0. Kuşak (Kök Atalar)</option>
+        <option value="1">1. Kuşak (Dede / Nine / Kardeşleri)</option>
+        <option value="2">2. Kuşak (8 Evlat Kolu)</option>
+        <option value="3">3. Kuşak (Torunlar)</option>
+        <option value="4">4. Kuşak (Torun Çocukları)</option>
+        <option value="5">5. Kuşak</option>
+      </select>
+      <select id="dirCityFilter">
+        <option value="ALL">Tüm Şehirler / Yerler</option>
+        <option value="İzmit">İzmit</option>
+        <option value="Meydancık">Meydancık (Diyoban)</option>
+        <option value="Ankara">Ankara</option>
+        <option value="İstanbul">İstanbul</option>
+        <option value="Konya">Konya</option>
+        <option value="Karasu">Karasu</option>
+        <option value="Adapazarı">Adapazarı</option>
+        <option value="Niksar">Tokat / Niksar</option>
+      </select>
+    </div>
+    <div class="dir-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kuşak</th>
+            <th>Adı Soyadı</th>
+            <th>Eşi</th>
+            <th>Yerleşim / Medfun</th>
+            <th>Notlar & İlişki</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="dirTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TARİHÇE VE NOTLAR SEKMESİ -->
+<section id="tab-history" class="tab-section">
+  <div class="container" style="padding-top:28px;">
+    <h2 class="section-title">📜 Sülale Tarihçesi, Köken Rivayetleri ve Önemli Notlar</h2>
+    <div class="history-grid">
+      <div class="history-card gold-card">
+        <h3>🏔️ 1. Ahıska Sürgünü ve Türk Kökeni</h3>
+        <p>Sülalemiz köken olarak Gürcü değil, <strong>1828–1829 Osmanlı-Rus Savaşı</strong> sonrası Ahıska’dan sürgün edilen Türk soyundandır. Aile büyüklerimizin aktardığı bu bilginin kesin belgeleri için Osmanlı arşivlerinin taranması gerekmektedir.</p>
+      </div>
+      <div class="history-card">
+        <h3>🏡 2. Tepebaşı (Ziyos) ve Meydancık (Diyoban)</h3>
+        <p>Esasen <strong>Tepebaşı (Ziyos)</strong> köyünden olup, sonradan <strong>Meydancık (Diyoban)</strong> köyüne gelinmiş ve <strong>Csiyalet</strong> bölgesinde arazi alınmıştır.</p>
+      </div>
+      <div class="history-card">
+        <h3>🕯️ 3. "Saraç" Soyadının Kaynağı (İki Rivayet)</h3>
+        <ul>
+          <li><strong>1. Rivayet:</strong> Csiyalet bölgesinde arazisi alınan sülalenin adı <em>Saraç</em> olduğu için soyadımızın oradan geldiği söylenir.</li>
+          <li><strong>2. Rivayet:</strong> Ziyos kendi öz yurdumuzdur; bugün bile Ziyos'ta <em>"Saraç çayırları"</em> ve Saraç soyadlı hoca kabirleri vardır. Dedelerde alim insanlar olduğu için <strong>"Sirac" (kandil, lamba)</strong> dendiği ve sonradan <strong>"Saraç"</strong>a dönüştüğü rivayet edilir.</li>
+          <li><strong>Mesleki İz:</strong> Mehmet amcamın saraciye (ayakkabı, kemer, deri işleri) zanaatını çok sevmesi ve yapması da bu bağın dikkat çekici bir parçasıdır.</li>
+        </ul>
+      </div>
+      <div class="history-card gold-card">
+        <h3>🕌 4. Tokat Niksar / İstanbul Yan Kolu (M. Emin Saraç Hoca)</h3>
+        <p>İstanbul'da yaşayıp 2021 yılında vefat eden İslam alimi <strong>M. Emin Saraç Hoca</strong>, Dursun dedemin amcasının oğludur (Süleyman–Dursun–Mehmet–Esad / M. Emin–Mehmet–Ahmet–Esad).</p>
+        <ul>
+          <li>Bu kol bir dönem Tokat Niksar'a göçmüştür.</li>
+          <li>Kardeşi merhum <strong>Osman Saraç</strong>, Süleyman Demirel döneminin gözde Tokat milletvekiliydi.</li>
+          <li>Kız kardeşi <strong>Emine Ünlü</strong> halen İstanbul'da yaşamaktadır.</li>
+          <li>Emin Hoca'nın oğulları eski YÖK Başkanı <strong>M. Ali Yekta Saraç</strong> ve <strong>M. Fatih Saraç</strong>'tır.</li>
+        </ul>
+      </div>
+      <div class="history-card">
+        <h3>👴 5. Dursun Dedem ve Rukiye Ninem'in Kardeşleri</h3>
+        <p><strong>Dursun Saraç (Dedem):</strong> Erkek kardeşi, amcası ve dayısı yoktur. İki kız kardeşi vardır:</p>
+        <ul>
+          <li><strong>Zeynep:</strong> Dursun Gümüş ile evli (Çocukları: Hasan Gümüş, Hüseyin Gümüş, Yusuf Gümüş, Lütfiye Yıldırım).</li>
+          <li><strong>Fatma:</strong> Fehmi Gökçe (Bayraktar?) ile evli (Çocuğu: Bahali).</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>Rukiye Dede (Ninem):</strong> Zakiyet (Yağlı) köyündendir (Baba: İliyas, Anne: Zernişan). İki kız kardeşi vardır:</p>
+        <ul>
+          <li><strong>Pehernaz:</strong> Süleyman Koçak ile evli (Güneş Uzun, İsmail, Şeyh Hüseyin, Recep Ali, Mustafa ve Zeki Koçak'ın babası Mehmet Ali Koçak).</li>
+          <li><strong>[İsmi bilinmeyen] Özcan:</strong> Halime, Ali ve Osman'ın annesi (Muhtemelen Enis Özcan'ın da annesi).</li>
+        </ul>
+      </div>
+      <div class="history-card">
+        <h3>🔗 6. Aile İçi Çapraz Evlilikler ve Dünürlükler</h3>
+        <ul>
+          <li><strong>Çifte Torun Bağı:</strong> Mehmet Saraç'ın torunu <em>Sadık Durmuş</em> ile Süleyman Saraç'ın torunu <em>Hünkar Güneş</em> evlidir. Çocukları Muhammet Ömer ve Rümeysa Nur iki koldan da Dursun Saraç – Rukiye Dede torunudur.</li>
+          <li><strong>Bilgin Ailesi:</strong> Süleyman Saraç (Mektebar Bilgin), Dursun Saraç (Hatice Bilgin) ve Muhammet Saraç (Meryem Bilgin).</li>
+          <li><strong>Durmuş Ailesi:</strong> Hatice Saraç (Rafet Durmuş), İlker Bülent Güneş (Ayşegül Durmuş) ve Hafız Osman Saraç (Fazilet Durmuş).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAY YAN PANELİ -->
+<aside id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <div id="drawer-content"></div>
+</aside>
+
+<script>
+const BRANCH_NAMES = {
+  "ROOT": "Ata Kökü & Niksar Yan Kolu",
+  "ALL": "Ana Kök Çift (Dursun Saraç & Rukiye Dede)",
+  "B1": "1. Kol: Emine (Fikriye) Saraç & Ali Meydan",
+  "B2": "2. Kol: Mehmet Saraç & Nazime Saraç",
+  "B3": "3. Kol: Ahmet Saraç & Zeynep Selimoğlu",
+  "B4": "4. Kol: (Polis) Mustafa Saraç & Nigar Akgümüş",
+  "B5": "5. Kol: Sakine Saraç & İsmail Alkan",
+  "B6": "6. Kol: Zekeriya Saraç & Fatma",
+  "B7": "7. Kol: Nigar Saraç",
+  "B8": "8. Kol: Süleyman Saraç & Mektebar Bilgin"
+};
+
+const people = [
+  // 0. KUŞAK - KÖK ATALAR VE YAN KOLLAR
+  { id: "kadi_ali", parent: null, gen: 0, branch: "ROOT", name: "Kadı Ali Efendi", spouse: "—", place: "Tepebaşı (Ziyos) / Ahıska Kökeni", notes: "Bilinen en eski kök ata. 1828-1829 savaşı sonrası Ahıska'dan sürgün edilen Türk soyu." },
+  { id: "yusuf", parent: "kadi_ali", gen: 0, branch: "ROOT", name: "Yusuf", spouse: "—", place: "Ziyos / Meydancık", notes: "Kadı Ali Efendi'nin oğlu, Esad Efendi'nin babası." },
+  { id: "esad", parent: "yusuf", gen: 0, branch: "ROOT", name: "Esad Efendi", spouse: "—", place: "Ziyos / Meydancık", notes: "Mehmet Efendi ve Ahmet Saraç'ın babası. Dursun Saraç ve M. Emin Saraç'ın ortak dedesi." },
+
+  // Esad Efendi -> 1. Oğlu (Ana Kol)
+  { id: "mehmet_efendi", parent: "esad", gen: 0, branch: "ROOT", name: "Mehmet Efendi", spouse: "Hatice (Beyaz Nine) Hanım", place: "Meydancık (Diyoban)", notes: "Dursun Saraç, Zeynep ve Fatma'nın babası." },
+  { id: "zeynep_hala", parent: "mehmet_efendi", gen: 1, branch: "ROOT", name: "Zeynep Saraç (Gümüş)", spouse: "Dursun Gümüş", place: "—", notes: "Dursun Dedem'in kız kardeşi. Çocukları: Hasan Gümüş, Hüseyin Gümüş, Yusuf Gümüş, Lütfiye Yıldırım." },
+  { id: "fatma_hala", parent: "mehmet_efendi", gen: 1, branch: "ROOT", name: "Fatma Saraç (Gökçe)", spouse: "Fehmi Gökçe (Bayraktar?)", place: "—", notes: "Dursun Dedem'in kız kardeşi. Çocuğu: Bahali." },
+
+  // Esad Efendi -> 2. Oğlu (Niksar / İstanbul Yan Kolu)
+  { id: "ahmet_niksar", parent: "esad", gen: 0, branch: "ROOT", name: "Ahmet Saraç (Niksar Kolu)", spouse: "—", place: "Tokat / Niksar", notes: "Esad Efendi'nin oğlu. Bu kol Tokat Niksar'a göçmüştür." },
+  { id: "mehmet_niksar", parent: "ahmet_niksar", gen: 1, branch: "ROOT", name: "Mehmet Saraç (Niksar)", spouse: "—", place: "Tokat / Niksar", notes: "M. Emin Saraç Hoca, Osman Saraç ve Emine Ünlü'nün babası." },
+  { id: "emin_sarac", parent: "mehmet_niksar", gen: 2, branch: "ROOT", name: "M. Emin SARAÇ Hoca †", spouse: "—", place: "İstanbul (2021 Vefat)", notes: "İslam alimi. Dursun dedemin amcasının oğlu. Oğulları: M. Ali Yekta Saraç (Eski YÖK Başkanı) ve M. Fatih Saraç." },
+  { id: "yekta_sarac", parent: "emin_sarac", gen: 3, branch: "ROOT", name: "M. Ali Yekta Saraç", spouse: "—", place: "İstanbul / Ankara", notes: "Önceki dönem YÖK Başkanı. M. Emin Saraç Hoca'nın oğlu." },
+  { id: "fatih_sarac", parent: "emin_sarac", gen: 3, branch: "ROOT", name: "M. Fatih Saraç", spouse: "—", place: "İstanbul", notes: "M. Emin Saraç Hoca'nın oğlu." },
+  { id: "osman_sarac_mv", parent: "mehmet_niksar", gen: 2, branch: "ROOT", name: "Osman Saraç †", spouse: "—", place: "Tokat / Ankara", notes: "Merhum. Demirel döneminin gözde Tokat milletvekili." },
+  { id: "emine_unlu", parent: "mehmet_niksar", gen: 2, branch: "ROOT", name: "Emine Saraç (Ünlü)", spouse: "—", place: "İstanbul", notes: "M. Emin Saraç Hoca'nın kız kardeşi, İstanbul'da yaşıyor." },
+
+  // Rukiye Nine Tarafı
+  { id: "iliyas_zernisan", parent: null, gen: 0, branch: "ROOT", name: "İliyas & Zernişan", spouse: "Evli", place: "Zakiyet (Yağlı) Köyü", notes: "Rukiye Dede (Ninem), Pehernaz ve Özcan soyadlı kız kardeşinin anne-babası." },
+  { id: "pehernaz_teyze", parent: "iliyas_zernisan", gen: 1, branch: "ROOT", name: "Pehernaz Dede (Koçak)", spouse: "Süleyman Koçak", place: "—", notes: "Rukiye ninemin kız kardeşi. Çocukları: Güneş Uzun, İsmail Koçak, Şeyh Hüseyin Koçak, Recep Ali Koçak, Mustafa Koçak, Mehmet Ali Koçak (Zeki Koçak'ın babası)." },
+  { id: "ozcan_teyze", parent: "iliyas_zernisan", gen: 1, branch: "ROOT", name: "[İsmi Bilinmeyen] Özcan", spouse: "— Özcan", place: "—", notes: "Rukiye ninemin kız kardeşi. Çocukları: Halime, Ali, Osman (Muhtemelen Enis Özcan'ın annesi)." },
+
+  // ANA MERKEZ ÇİFT
+  { id: "dursun_rukiye", parent: "mehmet_efendi", gen: 1, branch: "ALL", isRoot: true, name: "DURSUN SARAÇ † & RUKİYE DEDE †", spouse: "Kök Çift (Dedem & Ninem)", place: "Meydancık (Diyoban)", notes: "Dursun Dedem'in erkek kardeşi, amcası ve dayısı yoktur. Rukiye Ninem Zakiyet (Yağlı) köyündendir. 8 evlatları olmuştur." },
+
+  // 1. DAL: EMİNE (FİKRİYE) SARAÇ + ALİ MEYDAN
+  { id: "b1_emine", parent: "dursun_rukiye", gen: 2, branch: "B1", name: "1. Emine (Fikriye) Saraç †", spouse: "Ali Meydan †", place: "Meydancık'ta medfun", notes: "Her ikisi de rahmetli oldu, Meydancık'ta medfun." },
+  { id: "b1_zeynep", parent: "b1_emine", gen: 3, branch: "B1", name: "Zeynep Meydan †", spouse: "Süleyman Meydan †", place: "İzmit'te medfun", notes: "Her ikisi de İzmit'te medfun." },
+  { id: "b1_fatma", parent: "b1_emine", gen: 3, branch: "B1", name: "Fatma Meydan (Bayam)", spouse: "Cahit Bayam", place: "İzmit", notes: "İzmit'te yaşarlar." },
+  { id: "b1_mucahit", parent: "b1_fatma", gen: 4, branch: "B1", name: "Mücahit Bayam", spouse: "Evli", place: "İzmit", notes: "1 Oğlu ve 1 Kızı vardır." },
+  { id: "b1_dilek", parent: "b1_fatma", gen: 4, branch: "B1", name: "Dilek Bayam (Alkan)", spouse: "Çetin Alkan", place: "İzmit", notes: "1 Oğlu ve 1 Kızı vardır." },
+  { id: "b1_osman", parent: "b1_emine", gen: 3, branch: "B1", name: "Osman Meydan", spouse: "Gülsen Meydan", place: "İzmit (Emekli)", notes: "İzmit'te yaşarlar." },
+  { id: "b1_ozge", parent: "b1_osman", gen: 4, branch: "B1", name: "Özge Meydan", spouse: "—", place: "İzmit", notes: "Osman & Gülsen Meydan'ın kızı." },
+  { id: "b1_onder", parent: "b1_osman", gen: 4, branch: "B1", name: "Av. Önder Meydan", spouse: "Evli", place: "İzmit", notes: "Avukat, evli, İzmit'te yaşarlar." },
+  { id: "b1_mufide", parent: "b1_emine", gen: 3, branch: "B1", name: "Müfide Meydan (Kara)", spouse: "Şinasi Kara", place: "İstanbul (Emekli)", notes: "Emekli, İstanbul'da yaşarlar." },
+  { id: "b1_beste", parent: "b1_mufide", gen: 4, branch: "B1", name: "Beste Kara", spouse: "—", place: "İstanbul", notes: "Müfide & Şinasi Kara'nın kızı." },
+  { id: "b1_ezgi", parent: "b1_mufide", gen: 4, branch: "B1", name: "Ezgi Kara", spouse: "—", place: "İstanbul", notes: "Müfide & Şinasi Kara'nın kızı." },
+  { id: "b1_omer", parent: "b1_emine", gen: 3, branch: "B1", name: "Ömer Meydan", spouse: "Ayşegül", place: "İzmit", notes: "İzmit'te yaşarlar." },
+  { id: "b1_askinsu", parent: "b1_omer", gen: 4, branch: "B1", name: "Aşkınsu Meydan", spouse: "—", place: "İzmit", notes: "Ömer & Ayşegül Meydan'ın kızı." },
+  { id: "b1_yusuf", parent: "b1_emine", gen: 3, branch: "B1", name: "Yusuf Meydan", spouse: "Pınar", place: "İzmit", notes: "İzmit'te yaşarlar. İkiz kızları vardır." },
+  { id: "b1_ikizler", parent: "b1_yusuf", gen: 4, branch: "B1", name: "İkiz Kız Evlatlar (2 Kız)", spouse: "—", place: "İzmit", notes: "Yusuf & Pınar Meydan'ın ikiz kızları." },
+  { id: "b1_mehmet", parent: "b1_emine", gen: 3, branch: "B1", name: "Mehmet Meydan", spouse: "İfakat (İfaze) Meydan", place: "Ankara (Emekli)", notes: "Emekli, Ankara'da yaşarlar." },
+  { id: "b1_semiha", parent: "b1_mehmet", gen: 4, branch: "B1", name: "Semiha Meydan (Erdem)", spouse: "Kubilay Erdem", place: "Ankara", notes: "Oğlu: İlker Erdem." },
+  { id: "b1_ilker", parent: "b1_semiha", gen: 5, branch: "B1", name: "İlker Erdem", spouse: "—", place: "Ankara", notes: "Semiha & Kubilay Erdem'in oğlu." },
+  { id: "b1_ahmet_atif", parent: "b1_mehmet", gen: 4, branch: "B1", name: "Ahmet Atıf Meydan", spouse: "Evli", place: "Ankara (Emekli)", notes: "1 Oğlu ve 1 Kızı vardır." },
+  { id: "b1_semra", parent: "b1_mehmet", gen: 4, branch: "B1", name: "Semra Meydan", spouse: "—", place: "Ankara", notes: "Ankara'da yaşar, evladı vardır." },
+  { id: "b1_rasim", parent: "b1_emine", gen: 3, branch: "B1", name: "Rasim Meydan", spouse: "Ufuk", place: "Ankara (Emekli)", notes: "Emekli, Ankara'da yaşarlar." },
+  { id: "b1_mine", parent: "b1_rasim", gen: 4, branch: "B1", name: "Mine Meydan", spouse: "—", place: "Ankara", notes: "Rasim & Ufuk Meydan'ın kızı." },
+  { id: "b1_sultan", parent: "b1_emine", gen: 3, branch: "B1", name: "Sultan Meydan †", spouse: "Süleyman Meydan †", place: "Ankara'da medfun", notes: "Her ikisi rahmetli, Ankara'da medfun, evladı yok." },
+
+  // 2. DAL: MEHMET SARAÇ + NAZİME SARAÇ
+  { id: "b2_mehmet", parent: "dursun_rukiye", gen: 2, branch: "B2", name: "2. Mehmet Saraç †", spouse: "Nazime Saraç †", place: "Meydancık'ta medfun", notes: "Her ikisi de rahmetli, Meydancık'ta medfun. Mehmet amcam saraciye (ayakkabı, kemer, deri) işlerini çok severdi ve yapardı." },
+  { id: "b2_hatice", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Hatice Saraç (Durmuş)", spouse: "Rafet Durmuş † (2020)", place: "Karasu", notes: "Eşi öğretmen Rafet Durmuş 2020'de vefat etti, Karasu'da medfun." },
+  { id: "b2_lale", parent: "b2_hatice", gen: 4, branch: "B2", name: "Lale Durmuş (Urhan)", spouse: "Erdal Urhan", place: "Almanya - Karasu (Emekli)", notes: "Çocukları: Erdem Urhan, Emre Urhan." },
+  { id: "b2_erdem_emre", parent: "b2_lale", gen: 5, branch: "B2", name: "Erdem Urhan & Emre Urhan", spouse: "—", place: "Almanya / Karasu", notes: "Lale & Erdal Urhan'ın çocukları." },
+  { id: "b2_sadik", parent: "b2_hatice", gen: 4, branch: "B2", isCross: true, name: "Sadık Durmuş", spouse: "Hünkar Güneş (Akraba Evliliği)", place: "Karasu", notes: "Süleyman Saraç'ın torunu Hünkar Güneş ile evlidir! Çocukları Muhammet Ömer ve Rümeysa Nur her iki koldan da Dursun Saraç torunudur." },
+  { id: "b2_sadik_cocuklar", parent: "b2_sadik", gen: 5, branch: "B2", isCross: true, name: "Muhammet Ömer & Rümeysa Nur", spouse: "Durmuş Kardeşler", place: "Karasu", notes: "Sadık Durmuş ve Hünkar Güneş'in çocukları (Çifte akraba bağı)." },
+  { id: "b2_emrah", parent: "b2_hatice", gen: 4, branch: "B2", name: "Emrah Durmuş", spouse: "Seriman Çelik", place: "Karasu", notes: "Çocukları: Haliye Nur Durmuş, Elif Zehra Durmuş." },
+  { id: "b2_emrah_cocuklar", parent: "b2_emrah", gen: 5, branch: "B2", name: "Haliye Nur & Elif Zehra Durmuş", spouse: "—", place: "Karasu", notes: "Emrah & Seriman Durmuş'un kızları." },
+  { id: "b2_mithat", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Mithat Saraç", spouse: "Subiye Akpınar", place: "Meydancık ve İzmit (Emekli)", notes: "Emekli, Meydancık ve İzmit'te yaşarlar." },
+  { id: "b2_sevinc", parent: "b2_mithat", gen: 4, branch: "B2", name: "Sevinç Saraç (Öncel)", spouse: "Ömer Öncel", place: "İzmit", notes: "Çocukları: Oğuzhan Öncel, Mertcan Öncel." },
+  { id: "b2_selma", parent: "b2_mithat", gen: 4, branch: "B2", name: "Selma Saraç", spouse: "Cihat İşbitirici (Boşandılar)", place: "İzmit", notes: "Boşandılar, Selma İzmit'te yaşar. Çocukları: Nisan Yağmur İşbitirici, Kıvanç İşbitirici." },
+  { id: "b2_nihat", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Nihat Saraç", spouse: "Sümeyra Şengez", place: "İstanbul", notes: "Çocukları: Süheyla Saraç, Ferit Saraç, Elif Sena Saraç." },
+  { id: "b2_mustafa", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Mustafa Saraç", spouse: "Beyhan Oral", place: "İzmit", notes: "Çocukları: Mehmet Akif Saraç, Tahir Atıf Saraç." },
+  { id: "b2_sevgi", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Sevgi Saraç (Karagöz)", spouse: "Kemal Karagöz", place: "Şavşat", notes: "Kızı: Melek Karagöz." },
+  { id: "b2_sevim", parent: "b2_mehmet", gen: 3, branch: "B2", name: "Sevim Saraç (Akpınar)", spouse: "Aytekin Akpınar", place: "Rize / Fındıklı", notes: "Oğlu: Emirhan Akpınar." },
+
+  // 3. DAL: AHMET SARAÇ + ZEYNEP SELİMOĞLU
+  { id: "b3_ahmet", parent: "dursun_rukiye", gen: 2, branch: "B3", name: "3. Ahmet Saraç (Öğretmen) †", spouse: "Zeynep Selimoğlu †", place: "İstanbul Karacaahmet'te medfun", notes: "Öğretmen. Her ikisi de rahmetli, İstanbul Karacaahmet'te medfun." },
+  { id: "b3_bahattin", parent: "b3_ahmet", gen: 3, branch: "B3", name: "Bahattin Saraç", spouse: "Leman", place: "Ankara (Emekli)", notes: "Çocukları: Bülent Saraç, Ahmet Barış Saraç (evli)." },
+  { id: "b3_saracettin", parent: "b3_ahmet", gen: 3, branch: "B3", name: "Saracettin (Kurtuluş) Saraç †", spouse: "Leman", place: "İstanbul", notes: "Merhum. Çocukları: Kerem Saraç (İstanbul), Ozan Saraç (İstanbul)." },
+  { id: "b3_ayla", parent: "b3_ahmet", gen: 3, branch: "B3", name: "Av. Ayla Saraç (Kaya)", spouse: "Dr. Mikail Kaya", place: "İstanbul", notes: "Çocukları: Emre Kaya ve 1 Kız Evlat." },
+
+  // 4. DAL: (POLİS) MUSTAFA SARAÇ + NİGAR AKGÜMÜŞ
+  { id: "b4_mustafa", parent: "dursun_rukiye", gen: 2, branch: "B4", name: "4. (Polis) Mustafa Saraç †", spouse: "Nigar Akgümüş †", place: "Konya'da medfun", notes: "Her ikisi de rahmetli, Konya'da medfun." },
+  { id: "b4_abdulbaki", parent: "b4_mustafa", gen: 3, branch: "B4", name: "Abdülbaki Saraç †", spouse: "Fatma Akgümüş", place: "Ankara", notes: "Merhum. Oğlu: Mustafa Saraç." },
+  { id: "b4_mufide", parent: "b4_mustafa", gen: 3, branch: "B4", name: "Müfide Saraç (Yazgan)", spouse: "Baycan Yazgan", place: "Konya (Emekli)", notes: "Çocukları: Sevgi Yazgan, 1 Kız Evlat, Yasemin Yazgan." },
+  { id: "b4_perihan", parent: "b4_mustafa", gen: 3, branch: "B4", name: "Perihan Saraç (Canatan)", spouse: "Mehmet Canatan", place: "Konya", notes: "Çocukları: Kemal Canatan, Hasan Canatan." },
+  { id: "b4_abdulkadir", parent: "b4_mustafa", gen: 3, branch: "B4", name: "Abdülkadir Yaşar Saraç †", spouse: "Zeynep Altun", place: "Konya", notes: "Merhum. Çocukları: Ahmet Reşat Saraç ve 1 Oğlu." },
+
+  // 5. DAL: SAKİNE SARAÇ + İSMAİL ALKAN
+  { id: "b5_sakine", parent: "dursun_rukiye", gen: 2, branch: "B5", name: "5. Sakine Saraç (Alkan) †", spouse: "İsmail Alkan †", place: "Meydancık'ta medfun", notes: "Her ikisi de rahmetli, Meydancık'ta medfun." },
+  { id: "b5_vesbiye", parent: "b5_sakine", gen: 3, branch: "B5", name: "Vesbiye Alkan (Sevim)", spouse: "Dursun Sevim", place: "İzmit (Emekli)", notes: "Çocukları: Yaşar Sevim (Gülçin'den boşandı, 2. eşinden oğlu Ulaş Sevim), Semahat Sevim (evli, İstanbul), Özgür Sevim (Öğretmen, 2004 trafik kazasında vefat)." },
+  { id: "b5_asiye", parent: "b5_sakine", gen: 3, branch: "B5", name: "Asiye Alkan (Işık)", spouse: "Öğr. Hüseyin Işık †", place: "MKP / Bursa", notes: "Eşi merhum öğretmen. Çocukları: Özgür Işık, Özkan Işık (her ikisi de zihinsel engelli)." },
+  { id: "b5_ali", parent: "b5_sakine", gen: 3, branch: "B5", name: "Ali Alkan", spouse: "Ayla Urhan", place: "İzmit (Emekli)", notes: "Çocukları: Turgay Alkan, Tuncay Alkan." },
+  { id: "b5_suleyman", parent: "b5_sakine", gen: 3, branch: "B5", name: "Süleyman Alkan", spouse: "Ayla Saraç", place: "Ankara (Emekli)", notes: "Çocukları: Dilek Alkan, İsmail Alkan." },
+
+  // 6. & 7. DALLAR
+  { id: "b6_zekeriya", parent: "dursun_rukiye", gen: 2, branch: "B6", name: "6. Zekeriya Saraç", spouse: "Fatma", place: "Konya (Emekli)", notes: "Emekli, Konya'da oturur, evladı yok." },
+  { id: "b7_nigar", parent: "dursun_rukiye", gen: 2, branch: "B7", name: "7. Nigar Saraç †", spouse: "—", place: "Meydancık'ta medfun", notes: "Çocuk iken Meydancık'ta vefat etmiş." },
+
+  // 8. DAL: (BABAM) SÜLEYMAN SARAÇ + MEKTEBAR BİLGİN
+  { id: "b8_suleyman", parent: "dursun_rukiye", gen: 2, branch: "B8", name: "8. Süleyman Saraç (Babam) †", spouse: "Mektebar Bilgin †", place: "İzmit'te medfun", notes: "Her ikisi de rahmetli, İzmit'te medfun. 7 evlatları olmuştur." },
+
+  // 8.1 Fatma Saraç
+  { id: "b8_fatma", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Fatma Saraç (Güneş)", spouse: "Zekeriya Güneş † (Dutlu'da)", place: "İzmit", notes: "Eşi merhum (Dutlu'da medfun), kendisi İzmit'te." },
+  { id: "b8_ilker", parent: "b8_fatma", gen: 4, branch: "B8", name: "İlker Bülent Güneş", spouse: "Ayşegül Durmuş", place: "İzmit", notes: "Çocukları: Zekeriya Talha Güneş (+ İrem Hatice Tasay) ve Gülnur Güneş." },
+  { id: "b8_talha", parent: "b8_ilker", gen: 5, branch: "B8", name: "Zekeriya Talha Güneş", spouse: "İrem Hatice Tasay", place: "İzmit", notes: "5. Kuşak evlilik. Kardeşi: Gülnur Güneş." },
+  { id: "b8_hunkar", parent: "b8_fatma", gen: 4, branch: "B8", isCross: true, name: "Hünkar Güneş (Durmuş)", spouse: "Sadık Durmuş (Akraba Evliliği)", place: "Karasu", notes: "2. Dal'daki (Mehmet Saraç torunu) Sadık Durmuş ile evlidir! Çocukları: Muhammet Ömer Durmuş ve Rümeysa Nur Durmuş." },
+  { id: "b8_zeynep_g", parent: "b8_fatma", gen: 4, branch: "B8", name: "Zeynep Güneş (Atalar)", spouse: "Adnan Atalar †", place: "İzmit", notes: "Eşi merhum. Çocukları: Zehra Atalar, Bünyamin Atalar." },
+
+  // 8.2 Pehernaz Saraç
+  { id: "b8_pehernaz", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Pehernaz Saraç †", spouse: "—", place: "Köyde medfun", notes: "Köyde çocukken vefat etmiş." },
+
+  // 8.3 Dursun Saraç
+  { id: "b8_dursun", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Dursun Saraç † (21.09.2026)", spouse: "Hatice Bilgin", place: "İzmit (Emekli)", notes: "21.09.2026 Vefat. Eşi Hatice Bilgin." },
+  { id: "b8_elif", parent: "b8_dursun", gen: 4, branch: "B8", name: "Elif Saraç (Yıldız)", spouse: "Hasan Yıldız", place: "İzmit", notes: "Kızı: Reyyan Pınar Yıldız." },
+  { id: "b8_suleyman_e", parent: "b8_dursun", gen: 4, branch: "B8", name: "Süleyman (Ertuğrul) Saraç", spouse: "Betül Demir", place: "İzmit", notes: "Kızı: Asya Hüma Saraç." },
+  { id: "b8_emel", parent: "b8_dursun", gen: 4, branch: "B8", name: "Emel Saraç (Yavaş)", spouse: "Önder Yavaş", place: "İzmit", notes: "Çocukları: Faruk Kemal Yavaş, Osman Kağan Yavaş." },
+
+  // 8.4 Adem Saraç
+  { id: "b8_adem", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Adem Saraç", spouse: "Hatice Aytekin", place: "İzmit", notes: "İzmit'te yaşarlar." },
+  { id: "b8_omer_f", parent: "b8_adem", gen: 4, branch: "B8", name: "Ömer Faruk Saraç", spouse: "Dr. Emine Beyza", place: "Ankara", notes: "Kızı: Zeynep Asel Saraç." },
+  { id: "b8_siddik", parent: "b8_adem", gen: 4, branch: "B8", name: "Sıddık Sami Saraç", spouse: "Tuba Çelebi", place: "İstanbul", notes: "Oğlu: Fazıl Ahmet Saraç." },
+  { id: "b8_ali_osman", parent: "b8_adem", gen: 4, branch: "B8", name: "Ali Osman Saraç", spouse: "Nesrin Özal", place: "Ankara", notes: "Adem & Hatice Saraç'ın oğlu." },
+
+  // 8.5 Sakine Saraç
+  { id: "b8_sakine", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Sakine Saraç (Almaz)", spouse: "Mehmet Almaz", place: "İzmit (Emekli)", notes: "Emekli, İzmit'te yaşarlar." },
+  { id: "b8_emine_hafiz", parent: "b8_sakine", gen: 4, branch: "B8", name: "Emine Almaz & Hafız Almaz †", spouse: "—", place: "İzmit", notes: "Hafız Almaz bebek iken vefat etti." },
+  { id: "b8_muharrem", parent: "b8_sakine", gen: 4, branch: "B8", name: "Muharrem Almaz", spouse: "Elçin Erdoğan", place: "İzmit", notes: "Çocukları: Hafsa Betül Almaz, Ahmet Yuşa Almaz, Abdullah Emin Almaz." },
+  { id: "b8_zekeriyya_a", parent: "b8_sakine", gen: 4, branch: "B8", name: "Zekeriyya Almaz", spouse: "Nagehan Esirci", place: "İzmit", notes: "Çocukları: Zeynep Sevde Almaz, Meryem Asel Almaz, Osman Yasir Almaz." },
+
+  // 8.6 (BEN) Muhammet Saraç
+  { id: "b8_muhammet", parent: "b8_suleyman", gen: 3, branch: "B8", isMe: true, name: "Muhammet SARAÇ (Ben)", spouse: "Meryem Bilgin", place: "Adapazarı (Emekli)", notes: "Soy kütüğünü hazırlayan. Eşi Meryem Bilgin ile Adapazarı'nda yaşar." },
+  { id: "b8_safiye", parent: "b8_muhammet", gen: 4, branch: "B8", name: "Safiye Saraç (Döleş)", spouse: "Muhammet Bilal Döleş", place: "Ordu", notes: "Kızları: İrem Mercan Döleş, Firuze Nur Döleş." },
+  { id: "b8_rukiye_kiz", parent: "b8_muhammet", gen: 4, branch: "B8", name: "Rukiye Saraç", spouse: "—", place: "İstanbul", notes: "Muhammet & Meryem Saraç'ın kızı." },
+  { id: "b8_cem_sefa", parent: "b8_muhammet", gen: 4, branch: "B8", name: "Cem Sefa Saraç †", spouse: "—", place: "—", notes: "Bebek iken vefat etti." },
+  { id: "b8_ahmet_burak", parent: "b8_muhammet", gen: 4, branch: "B8", name: "Ahmet Burak Saraç", spouse: "—", place: "Adapazarı", notes: "Muhammet & Meryem Saraç'ın oğlu." },
+
+  // 8.7 Hafız Osman Saraç
+  { id: "b8_hafiz_osman", parent: "b8_suleyman", gen: 3, branch: "B8", name: "Hafız Osman Saraç", spouse: "Fazilet Durmuş", place: "İzmit", notes: "Süleyman Saraç & Mektebar Bilgin'in 7. evladı (Muhammet Saraç'ın kardeşi). Kızı: Yağmur Sultan Saraç." },
+  { id: "b8_yagmur", parent: "b8_hafiz_osman", gen: 4, branch: "B8", name: "Yağmur Sultan Saraç", spouse: "—", place: "İzmit", notes: "Hafız Osman & Fazilet Saraç'ın kızı." }
+];
+
+document.getElementById("stat-total-nodes").textContent = people.length + " Kayıt";
+
+function getInitials(name) {
+  const clean = name.replace(/^[0-9]+\.\s*/, "").replace(/\(.*?\)/g, "").replace(/†/g, "").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "S";
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function getAncestryChain(personId) {
+  const chain = [];
+  let cur = people.find(p => p.id === personId);
+  while (cur) {
+    chain.unshift(cur);
+    cur = cur.parent ? people.find(p => p.id === cur.parent) : null;
+  }
+  return chain;
+}
+
+// KENDİNİ BUL (HERO ARAMA & ÖZET KARTI)
+const heroFinderInput = document.getElementById("heroFinderInput");
+const heroFinderResults = document.getElementById("heroFinderResults");
+const personSummaryCard = document.getElementById("personSummaryCard");
+
+heroFinderInput.addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLocaleLowerCase('tr-TR');
+  if (!q) {
+    heroFinderResults.classList.remove("open");
+    heroFinderResults.innerHTML = "";
+    return;
+  }
+
+  const matches = people.filter(p => {
+    const hay = `${p.name} ${p.spouse} ${p.place} ${p.notes}`.toLocaleLowerCase('tr-TR');
+    return hay.includes(q);
+  });
+
+  if (matches.length === 0) {
+    heroFinderResults.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">Aramanızla eşleşen kayıt bulunamadı.</div>`;
+    heroFinderResults.classList.add("open");
+    return;
+  }
+
+  heroFinderResults.innerHTML = matches.map(m => `
+    <div class="finder-item" onclick="selectPersonSummary('${m.id}')">
+      <div class="finder-item-main">
+        <strong>${m.name}</strong>
+        <span>Eş: ${m.spouse} • 📍 ${m.place}</span>
+      </div>
+      <span class="badge gen${m.gen}">${m.gen}. Kuşak</span>
+    </div>
+  `).join("");
+  heroFinderResults.classList.add("open");
+});
+
+function clearHeroFinder() {
+  heroFinderInput.value = "";
+  heroFinderResults.classList.remove("open");
+  personSummaryCard.classList.remove("open");
+}
+
+function selectPersonSummary(id) {
+  const p = people.find(x => x.id === id);
+  if (!p) return;
+
+  heroFinderInput.value = p.name.replace(" †", "");
+  heroFinderResults.classList.remove("open");
+
+  const chain = getAncestryChain(id);
+  const chainHtml = chain.map((c) => {
+    if (c.id === id) return `<strong>${c.name}</strong>`;
+    return `<span class="crumb-link" onclick="selectPersonSummary('${c.id}')">${c.name}</span>`;
+  }).join(" → ");
+
+  const parentObj = p.parent ? people.find(x => x.id === p.parent) : null;
+  const childrenObjs = people.filter(x => x.parent === p.id);
+  const siblingsObjs = p.parent ? people.filter(x => x.parent === p.parent && x.id !== p.id) : [];
+
+  const childrenHtml = childrenObjs.length
+    ? childrenObjs.map(c => `<span class="child-chip" onclick="selectPersonSummary('${c.id}')">${c.name}</span>`).join("")
+    : "<span style='color:#64748b;font-weight:400;'>Kayıtlı alt çocuk bulunmuyor veya notlarda yer alıyor.</span>";
+
+  const siblingsHtml = siblingsObjs.length
+    ? siblingsObjs.map(s => `<span class="child-chip" onclick="selectPersonSummary('${s.id}')">${s.name}</span>`).join("")
+    : "<span style='color:#64748b;font-weight:400;'>Tek kayıt / belirtilmemiş</span>";
+
+  const branchLabel = BRANCH_NAMES[p.branch] || p.branch;
+
+  personSummaryCard.innerHTML = `
+    <div class="psc-top">
+      <div class="psc-title">
+        <span class="badge gen${p.gen}">${p.gen}. Kuşak</span>
+        <span class="branch-tag" style="margin-left:6px;">${branchLabel}</span>
+        <h3>${p.name}</h3>
+      </div>
+      <div class="psc-actions">
+        <button class="btn-primary-sm" onclick="focusNodeInBranch('${p.id}')">🌿 Soyağacında Yerini Göster</button>
+        <button class="btn-outline-sm" onclick="personSummaryCard.classList.remove('open')">Kapat</button>
+      </div>
+    </div>
+
+    <div class="lineage-breadcrumb">
+      <strong>Ata Silsilesi:</strong> ${chainHtml}
+    </div>
+
+    <div class="psc-grid">
+      <div class="psc-box">
+        <div class="psc-box-label">Eşi</div>
+        <div class="psc-box-val">${p.spouse}</div>
+      </div>
+      <div class="psc-box">
+        <div class="psc-box-label">Yaşadığı / Medfun Olduğu Yer</div>
+        <div class="psc-box-val">📍 ${p.place}</div>
+      </div>
+      <div class="psc-box">
+        <div class="psc-box-label">Anne / Baba</div>
+        <div class="psc-box-val">${parentObj ? `<span class="crumb-link" onclick="selectPersonSummary('${parentObj.id}')">${parentObj.name}</span>` : "Kök Ata"}</div>
+      </div>
+    </div>
+
+    <div class="psc-grid">
+      <div class="psc-box">
+        <div class="psc-box-label">Çocukları (${childrenObjs.length})</div>
+        <div class="psc-box-val">${childrenHtml}</div>
+      </div>
+      <div class="psc-box">
+        <div class="psc-box-label">Kardeşleri (${siblingsObjs.length})</div>
+        <div class="psc-box-val">${siblingsHtml}</div>
+      </div>
+    </div>
+
+    <div class="psc-notes">
+      <strong>📝 Özet Aile Notu:</strong> ${p.notes}
+    </div>
+  `;
+  personSummaryCard.classList.add("open");
+}
+
+// SEKME GEÇİŞLERİ
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabName).classList.add("active");
+  document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add("active");
+  if (tabName === "tree") {
+    layoutAndRender();
+    setTimeout(fitToScreen, 40);
+  }
+}
+
+function selectBranchPill(branchCode) {
+  activeFilter = branchCode;
+  collapsedNodes.clear();
+  document.querySelectorAll(".b-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.branch === branchCode);
+  });
+  layoutAndRender();
+  setTimeout(fitToScreen, 30);
+}
+
+function openBranchInTree(branchCode) {
+  switchTab("tree");
+  selectBranchPill(branchCode);
+}
+
+function focusNodeInBranch(id) {
+  const p = people.find(x => x.id === id);
+  if (!p) return;
+  const targetBranch = (p.branch === "ALL") ? "CORE" : p.branch;
+  switchTab("tree");
+  selectBranchPill(targetBranch);
+  setTimeout(() => {
+    const n = window.currentNodesMap ? window.currentNodesMap.get(id) : null;
+    if (n) {
+      const rect = workspace.getBoundingClientRect();
+      scale = 0.95;
+      panX = rect.width / 2 - (n.x + NODE_W / 2) * scale;
+      panY = rect.height / 2 - (n.y + NODE_H / 2) * scale;
+      updateTransform();
+      openDrawer(id);
+    }
+  }, 60);
+}
+
+// SOY AĞACI YERLEŞİM MOTORU (DÜZENLİ, DÜĞÜM AÇ/KAPAT DESTEKLİ, BEZIER EĞRİLİ)
+const NODE_W = 256;
+const NODE_H = 114;
+const H_GAP = 26;
+const V_GAP = 72;
+
+let scale = 0.78;
+let panX = 40;
+let panY = 55;
+let showCrossLink = true;
+let activeFilter = "CORE";
+let selectedId = null;
+const collapsedNodes = new Set();
+
+const workspace = document.getElementById("workspace");
+const canvas = document.getElementById("canvas");
+const nodesContainer = document.getElementById("nodes-container");
+const svg = document.getElementById("connections");
+
+function toggleCollapse(id, e) {
+  e.stopPropagation();
+  if (activeFilter === "CORE") {
+    // Ana iskeletteyken bir kola basılırsa direkt o kolun tamamını aç
+    const p = people.find(x => x.id === id);
+    if (p && p.branch && p.branch !== "ALL" && p.branch !== "ROOT") {
+      selectBranchPill(p.branch);
+      return;
+    }
+  }
+  if (collapsedNodes.has(id)) {
+    collapsedNodes.delete(id);
+  } else {
+    collapsedNodes.add(id);
+  }
+  layoutAndRender();
+}
+
+function expandAllBranches() {
+  collapsedNodes.clear();
+  selectBranchPill("ALL");
+}
+
+function collapseToCore() {
+  collapsedNodes.clear();
+  selectBranchPill("CORE");
+}
+
+function buildFilteredTree(filter) {
+  let baseList = [];
+  if (filter === "ALL") {
+    baseList = people;
+  } else if (filter === "CORE") {
+    baseList = people.filter(p => p.gen <= 3 && (p.branch !== "ROOT" || ["kadi_ali", "yusuf", "esad", "mehmet_efendi", "ahmet_niksar", "mehmet_niksar", "emin_sarac"].includes(p.id)));
+  } else if (filter === "ROOT") {
+    baseList = people.filter(p => p.branch === "ROOT" || p.id === "dursun_rukiye");
+  } else {
+    baseList = people.filter(p => p.id === "dursun_rukiye" || p.branch === filter);
+  }
+
+  // Collapsed (daraltılmış) düğümlerin alt çocuklarını gizle
+  const hiddenSet = new Set();
+  function markDescendantsHidden(parentId) {
+    baseList.forEach(item => {
+      if (item.parent === parentId) {
+        hiddenSet.add(item.id);
+        markDescendantsHidden(item.id);
+      }
+    });
+  }
+  collapsedNodes.forEach(cid => markDescendantsHidden(cid));
+
+  return baseList.filter(p => !hiddenSet.has(p.id));
+}
+
+function layoutAndRender() {
+  nodesContainer.innerHTML = "";
+  svg.innerHTML = "";
+
+  const visiblePeople = buildFilteredTree(activeFilter);
+  const map = new Map();
+  visiblePeople.forEach(p => {
+    const totalKids = people.filter(x => x.parent === p.id).length;
+    map.set(p.id, { ...p, children: [], totalKids, x: 0, y: 0 });
+  });
+
+  const roots = [];
+  map.forEach(node => {
+    if (node.parent && map.has(node.parent)) {
+      map.get(node.parent).children.push(node);
+    } else {
+      roots.push(node);
+    }
+  });
+
+  function calcWidth(node) {
+    if (node.children.length === 0) {
+      node.subtreeWidth = NODE_W;
+      return NODE_W;
+    }
+    let total = 0;
+    node.children.forEach((c, idx) => {
+      total += calcWidth(c) + (idx > 0 ? H_GAP : 0);
+    });
+    node.subtreeWidth = Math.max(NODE_W, total);
+    return node.subtreeWidth;
+  }
+
+  function assignPos(node, leftX, depth) {
+    node.y = depth * (NODE_H + V_GAP) + 55;
+    if (node.children.length === 0) {
+      node.x = leftX + (node.subtreeWidth - NODE_W) / 2;
+      return;
+    }
+    let curX = leftX;
+    node.children.forEach(c => {
+      assignPos(c, curX, depth + 1);
+      curX += c.subtreeWidth + H_GAP;
+    });
+    const firstChild = node.children[0];
+    const lastChild = node.children[node.children.length - 1];
+    node.x = (firstChild.x + lastChild.x) / 2;
+  }
+
+  let globalX = 35;
+  roots.forEach(r => {
+    calcWidth(r);
+    assignPos(r, globalX, 0);
+    globalX += r.subtreeWidth + H_GAP * 2;
+  });
+
+  let maxX = 1100, maxY = 750;
+  map.forEach(node => {
+    maxX = Math.max(maxX, node.x + NODE_W + 90);
+    maxY = Math.max(maxY, node.y + NODE_H + 90);
+
+    if (node.parent && map.has(node.parent)) {
+      const parent = map.get(node.parent);
+      const x1 = parent.x + NODE_W / 2;
+      const y1 = parent.y + NODE_H;
+      const x2 = node.x + NODE_W / 2;
+      const y2 = node.y;
+      const midY = (y1 + y2) / 2;
+
+      // Yumuşak Bezier S-Eğrisi bağlantı çizgisi
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "#94a3b8");
+      path.setAttribute("stroke-width", "1.8");
+      svg.appendChild(path);
+
+      // Bağlantı noktası halkası
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", x2);
+      dot.setAttribute("cy", y2);
+      dot.setAttribute("r", "3");
+      dot.setAttribute("fill", "#64748b");
+      svg.appendChild(dot);
+    }
+  });
+
+  if (showCrossLink && map.has("b2_sadik") && map.has("b8_hunkar")) {
+    const n1 = map.get("b2_sadik");
+    const n2 = map.get("b8_hunkar");
+    const x1 = n1.x + NODE_W / 2;
+    const y1 = n1.y + NODE_H / 2;
+    const x2 = n2.x + NODE_W / 2;
+    const y2 = n2.y + NODE_H / 2;
+    const ctrlY = Math.min(y1, y2) - 95;
+
+    const crossPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    crossPath.setAttribute("d", `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${ctrlY} ${x2} ${y2}`);
+    crossPath.setAttribute("fill", "none");
+    crossPath.setAttribute("stroke", "#be123c");
+    crossPath.setAttribute("stroke-width", "2.6");
+    crossPath.setAttribute("stroke-dasharray", "6,5");
+    svg.appendChild(crossPath);
+  }
+
+  svg.setAttribute("width", maxX);
+  svg.setAttribute("height", maxY);
+
+  map.forEach(node => {
+    const el = document.createElement("div");
+    el.className = `node gen-border-${node.gen}`;
+    el.dataset.id = node.id;
+    if (node.isMe) el.classList.add("me-node");
+    if (node.isRoot) el.classList.add("root-node");
+    if (node.isCross) el.classList.add("cross-node");
+    if (node.id === selectedId) el.classList.add("selected");
+
+    el.style.left = node.x + "px";
+    el.style.top = node.y + "px";
+
+    const genLabel = node.isMe ? "BEN • 3. Kuşak" : `${node.gen}. Kuşak`;
+    const badgeClass = node.isMe ? "me" : `gen${node.gen}`;
+    const avClass = node.isMe ? "av-me" : `av-gen${node.gen}`;
+    const initials = node.isRoot ? "DS" : getInitials(node.name);
+    const crossHtml = node.isCross ? `<span class="cross-tag">♥ Akraba</span>` : "";
+
+    let kidsBtnHtml = "";
+    if (node.totalKids > 0) {
+      const isHiddenChildren = node.children.length === 0;
+      if (isHiddenChildren) {
+        kidsBtnHtml = `<button class="toggle-kids-btn collapsed" onclick="toggleCollapse('${node.id}', event)">+${node.totalKids} Çocuk</button>`;
+      } else {
+        kidsBtnHtml = `<button class="toggle-kids-btn" onclick="toggleCollapse('${node.id}', event)">▾ ${node.totalKids}</button>`;
+      }
+    }
+
+    el.innerHTML = `
+      <div class="node-top">
+        <span class="badge ${badgeClass}">${genLabel}</span>
+        ${crossHtml}
+      </div>
+      <div class="node-identity">
+        <div class="avatar-circle ${avClass}">${initials}</div>
+        <div class="node-text-block">
+          <div class="node-name" title="${node.name}">${node.name}</div>
+          <div class="node-spouse" title="${node.spouse}"><strong>Eş:</strong> ${node.spouse}</div>
+        </div>
+      </div>
+      <div class="node-footer">
+        <span class="place-chip" title="${node.place}">📍 ${node.place}</span>
+        ${kidsBtnHtml}
+      </div>
+    `;
+
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDrawer(node.id);
+    });
+
+    nodesContainer.appendChild(el);
+  });
+
+  window.currentNodesMap = map;
+}
+
+function updateTransform() {
+  canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+}
+
+let isDragging = false, startX, startY;
+workspace.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  startX = e.clientX - panX;
+  startY = e.clientY - panY;
+});
+window.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  panX = e.clientX - startX;
+  panY = e.clientY - startY;
+  updateTransform();
+});
+window.addEventListener("mouseup", () => { isDragging = false; });
+
+workspace.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  const newScale = Math.min(Math.max(0.18, scale * delta), 2.2);
+  const rect = workspace.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  panX = mx - (mx - panX) * (newScale / scale);
+  panY = my - (my - panY) * (newScale / scale);
+  scale = newScale;
+  updateTransform();
+}, { passive: false });
+
+document.getElementById("zoomInBtn").onclick = () => { scale = Math.min(2.2, scale * 1.2); updateTransform(); };
+document.getElementById("zoomOutBtn").onclick = () => { scale = Math.max(0.18, scale * 0.8); updateTransform(); };
+document.getElementById("fitBtn").onclick = fitToScreen;
+
+function fitToScreen() {
+  const w = parseFloat(svg.getAttribute("width")) || 1200;
+  const h = parseFloat(svg.getAttribute("height")) || 800;
+  const rect = workspace.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  scale = Math.min(rect.width / w, (rect.height - 50) / h, 1.05) * 0.92;
+  panX = (rect.width - w * scale) / 2;
+  panY = 48;
+  updateTransform();
+}
+
+document.getElementById("toggleCrossBtn").onclick = function() {
+  showCrossLink = !showCrossLink;
+  this.classList.toggle("active-rose", showCrossLink);
+  this.textContent = `♥ Akraba Bağı: ${showCrossLink ? "Açık" : "Kapalı"}`;
+  layoutAndRender();
+};
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLocaleLowerCase('tr-TR');
+  document.querySelectorAll(".node").forEach(el => el.classList.remove("highlight"));
+  if (!q) return;
+
+  let matchedPerson = null;
+  people.forEach(p => {
+    const hay = `${p.name} ${p.spouse} ${p.place} ${p.notes}`.toLocaleLowerCase('tr-TR');
+    if (hay.includes(q)) {
+      if (!matchedPerson) matchedPerson = p;
+      const dom = document.querySelector(`.node[data-id="${p.id}"]`);
+      if (dom) dom.classList.add("highlight");
+    }
+  });
+
+  if (matchedPerson) {
+    if (!window.currentNodesMap || !window.currentNodesMap.has(matchedPerson.id)) {
+      const targetB = matchedPerson.branch === "ALL" ? "CORE" : matchedPerson.branch;
+      selectBranchPill(targetB);
+      const dom = document.querySelector(`.node[data-id="${matchedPerson.id}"]`);
+      if (dom) dom.classList.add("highlight");
+    }
+    const n = window.currentNodesMap.get(matchedPerson.id);
+    if (n) {
+      const rect = workspace.getBoundingClientRect();
+      scale = Math.max(scale, 0.88);
+      panX = rect.width / 2 - (n.x + NODE_W / 2) * scale;
+      panY = rect.height / 2 - (n.y + NODE_H / 2) * scale;
+      updateTransform();
+    }
+  }
+});
+
+// DETAY PANELİ
+function openDrawer(id) {
+  selectedId = id;
+  document.querySelectorAll(".node").forEach(el => el.classList.toggle("selected", el.dataset.id === id));
+  const p = people.find(x => x.id === id);
+  if (!p) return;
+
+  const chain = getAncestryChain(id);
+  const chainText = chain.map(c => c.name).join(" → ");
+  const parentObj = p.parent ? people.find(x => x.id === p.parent) : null;
+  const childrenObjs = people.filter(x => x.parent === p.id);
+
+  let childrenHtml = childrenObjs.length
+    ? childrenObjs.map(c => `<span class="child-chip" onclick="focusNodeInBranch('${c.id}')">${c.name}</span>`).join("")
+    : "<em>Kayıtlı alt dal / çocuk bulunmuyor veya notlarda belirtilmiş.</em>";
+
+  let parentHtml = parentObj
+    ? `<span class="child-chip" onclick="focusNodeInBranch('${parentObj.id}')">${parentObj.name}</span>`
+    : "Kök Ata";
+
+  document.getElementById("drawer-content").innerHTML = `
+    <span class="badge gen${p.gen}">${p.gen}. Kuşak</span>
+    <h2 style="margin-top:8px;">${p.name}</h2>
+    <div style="margin-top:8px;">
+      <button class="btn-primary-sm" style="width:100%;" onclick="switchTab('overview'); selectPersonSummary('${p.id}');">🪪 Tam Özet Kartını Aç</button>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Ata Silsilesi</div>
+      <div class="detail-val" style="font-size:12px;color:#475569;">${chainText}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Eşi</div>
+      <div class="detail-val">${p.spouse}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Yaşadığı / Medfun Olduğu Yer</div>
+      <div class="detail-val">📍 ${p.place}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Anne / Baba Hattı</div>
+      <div class="detail-val">${parentHtml}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Çocukları / Alt Bağlantılar</div>
+      <div class="detail-val">${childrenHtml}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">Ailevi Notlar ve Açıklamalar</div>
+      <div class="detail-val" style="background:#f8fafc;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">${p.notes}</div>
+    </div>
+  `;
+  document.getElementById("drawer").classList.add("open");
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("open");
+  selectedId = null;
+  document.querySelectorAll(".node").forEach(el => el.classList.remove("selected"));
+}
+
+// SÜLALE REHBERİ TABLOSU
+function renderDirectory() {
+  const q = document.getElementById("dirSearch").value.trim().toLocaleLowerCase('tr-TR');
+  const genF = document.getElementById("dirGenFilter").value;
+  const cityF = document.getElementById("dirCityFilter").value.toLocaleLowerCase('tr-TR');
+
+  const tbody = document.getElementById("dirTableBody");
+  tbody.innerHTML = "";
+
+  people.forEach(p => {
+    if (genF !== "ALL" && String(p.gen) !== genF) return;
+    if (cityF !== "all" && !p.place.toLocaleLowerCase('tr-TR').includes(cityF)) return;
+    const hay = `${p.name} ${p.spouse} ${p.place} ${p.notes}`.toLocaleLowerCase('tr-TR');
+    if (q && !hay.includes(q)) return;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="badge gen${p.gen}">${p.gen}. Kuşak</span></td>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.spouse}</td>
+      <td>📍 ${p.place}</td>
+      <td style="max-width:320px;color:#475569;font-size:12.5px;">${p.notes}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn" onclick="switchTab('overview'); selectPersonSummary('${p.id}');">Özet Kart</button>
+        <button class="btn" onclick="focusNodeInBranch('${p.id}')">Şemada Gör</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("dirSearch").addEventListener("input", renderDirectory);
+document.getElementById("dirGenFilter").addEventListener("change", renderDirectory);
+document.getElementById("dirCityFilter").addEventListener("change", renderDirectory);
+
+// İlk Yükleme
+renderDirectory();
+layoutAndRender();
+</script>
+</body>
+</html>
